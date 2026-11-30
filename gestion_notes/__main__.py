@@ -4,7 +4,7 @@ import argparse
 from .classement import classer
 from .export import exporter_csv, exporter_json
 from .lecture import lire_csv
-from .notes import mention
+from .notes import mention, moyenne_promotion, taux_reussite
 
 
 def afficher(lignes):
@@ -27,6 +27,12 @@ def main(argv=None):
     if args.tri == "nom":
         lignes = sorted(lignes, key=lambda ligne: ligne[1])
     afficher(lignes)
+    moyennes = [moy for _, _, moy in lignes]
+    if moyennes:
+        print(
+            f"Promotion : moyenne {moyenne_promotion(moyennes):.2f}, "
+            f"réussite {taux_reussite(moyennes):.0f} %"
+        )
     if args.export:
         exporter_csv(lignes, args.export)
         print(f"Classement exporté dans {args.export}")

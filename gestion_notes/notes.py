@@ -22,3 +22,14 @@ def mention(m):
 def admis(m):
     """Un étudiant est admis à partir de 10 de moyenne."""
     return m >= 10
+
+
+def moyenne_promotion(moyennes):
+    """Moyenne de toutes les moyennes de la promotion."""
+    return sum(moyennes) / len(moyennes)
+
+
+def taux_reussite(moyennes):
+    """Pourcentage d'étudiants admis (moyenne de 10 ou plus)."""
+    nb_admis = sum(1 for m in moyennes if m >= 10)
+    return nb_admis / len(moyennes) * 100
