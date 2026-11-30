@@ -1,6 +1,12 @@
 import pytest
 
-from gestion_notes.notes import admis, mention, moyenne
+from gestion_notes.notes import (
+    admis,
+    mention,
+    moyenne,
+    moyenne_promotion,
+    taux_reussite,
+)
 
 
 def test_moyenne_simple():
@@ -27,3 +33,12 @@ def test_moyenne_ponderee():
 def test_coefficients_et_notes_de_longueurs_differentes():
     with pytest.raises(ValueError, match="autant de coefficients"):
         moyenne([10, 12], [1])
+
+
+def test_taux_reussite():
+    # 3 étudiants sur 4 ont 10 ou plus -> 75 %
+    assert taux_reussite([8, 10, 12, 15]) == 75
+
+
+def test_moyenne_promotion():
+    assert moyenne_promotion([10, 12, 14]) == 12
