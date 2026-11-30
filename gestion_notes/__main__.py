@@ -5,13 +5,15 @@ import sys
 from .classement import classer
 from .export import exporter_csv, exporter_json
 from .lecture import lire_csv
-from .notes import mention, moyenne_promotion, taux_reussite
+from .notes import admis, mention ,moyenne_promotion, taux_reussite
+
 
 
 def afficher(lignes):
     """Affiche les lignes (rang, nom, moyenne) du classement."""
     for rang, nom, moy in lignes:
-        print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy)}")
+        statut = "Admis" if admis(moy) else "Ajourné"
+        print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy):<10} {statut}")
 
 
 def main(argv=None):
