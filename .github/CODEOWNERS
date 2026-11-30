@@ -1,0 +1,19 @@
+# Par défaut : le chef de projet relit tout
+*                      @Jojo241G
+
+# Dépôt, organisation et sécurité
+/.github/              @yann536 @Jojo241G
+/.githooks/            @yann536 @Jojo241G
+CONTRIBUTING.md        @yann536 @Jojo241G
+EQUIPE.md              @yann536 @Jojo241G
+
+# Automatisations (plus précis que /.github/)
+/.github/workflows/    @florianhrV01 @yann536
+
+# Code Python et tests
+/gestion_notes/        @Brelted
+/tests/                @Brelted
+
+# Documentation et site
+README.md              @Dimitri-99
+/site/                 @Dimitri-99
