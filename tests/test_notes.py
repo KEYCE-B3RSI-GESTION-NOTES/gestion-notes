@@ -42,3 +42,7 @@ def test_taux_reussite():
 
 def test_moyenne_promotion():
     assert moyenne_promotion([10, 12, 14]) == 12
+
+def test_moyenne_liste_vide_leve_value_error():
+    with pytest.raises(ValueError):
+        moyenne([])
