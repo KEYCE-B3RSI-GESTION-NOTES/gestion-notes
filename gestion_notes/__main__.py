@@ -5,8 +5,7 @@ import sys
 from .classement import classer
 from .export import exporter_csv, exporter_json
 from .lecture import lire_csv
-from .notes import admis, mention ,moyenne_promotion, taux_reussite
-
+from .notes import admis, mention, moyenne_promotion, taux_reussite
 
 
 def afficher(lignes):
