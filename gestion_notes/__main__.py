@@ -7,6 +7,12 @@ from .lecture import lire_csv
 from .notes import mention
 
 
+def afficher(lignes):
+    """Affiche les lignes (rang, nom, moyenne) du classement."""
+    for rang, nom, moy in lignes:
+        print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy)}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="gestion_notes", description="Classement d'une promotion")
     parser.add_argument("fichier", help="fichier CSV de notes (nom;note1;note2;...)")
@@ -14,8 +20,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     lignes = classer(lire_csv(args.fichier))
-    for rang, nom, moy in lignes:
-        print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy)}")
+    afficher(lignes)
     if args.export:
         exporter_csv(lignes, args.export)
         print(f"Classement exporté dans {args.export}")
