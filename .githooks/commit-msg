@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Hook commit-msg : refuse un message qui ne suit pas Conventional Commits.
+# Activation (une fois par clone) : git config core.hooksPath .githooks
+# Un hook se contourne avec --no-verify : la CI refait donc la même vérification.
+set -eu
+
+fichier="${1:?usage : commit-msg <fichier-du-message>}"
+sujet="$(grep -v '^#' "$fichier" | head -n 1)"
+
+# Messages produits par git lui-même (fusion, annulation, réorganisation avec rebase -i).
+case "$sujet" in
+  "Merge "* | "Revert \""* | "fixup! "* | "squash! "*) exit 0 ;;
+esac
+
+motif='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: [^ ].*'
+
+if ! printf '%s\n' "$sujet" | grep -Eq "$motif"; then
+  {
+    echo "Message de commit refusé : « $sujet »"
+    echo "Format attendu : type(portée facultative): description"
+    echo "Types admis : feat fix docs style refactor perf test build ci chore revert"
+    echo "Exemple : feat(notes): moyenne pondérée"
+  } >&2
+  exit 1
+fi
+
+if [ "${#sujet}" -gt 100 ]; then
+  echo "Message de commit refusé : la première ligne dépasse 100 caractères." >&2
+  exit 1
+fi
