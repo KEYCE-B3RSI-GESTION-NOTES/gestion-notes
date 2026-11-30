@@ -46,3 +46,9 @@ def test_moyenne_promotion():
 def test_moyenne_liste_vide_leve_value_error():
     with pytest.raises(ValueError):
         moyenne([])
+
+
+def test_mention_frontiere_17_99_et_18():
+    assert mention(17.99) == "Très bien"
+    assert mention(18) == "Excellent"
+    assert mention(18.0) == "Excellent"
