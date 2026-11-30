@@ -1,10 +1,12 @@
 """Ligne de commande : python -m gestion_notes donnees/exemple.csv"""
 import argparse
+import sys
 
 from .classement import classer
 from .export import exporter_csv, exporter_json
 from .lecture import lire_csv
-from .notes import admis, mention
+from .notes import admis, mention ,moyenne_promotion, taux_reussite
+
 
 
 def afficher(lignes):
@@ -24,10 +26,26 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
-    lignes = classer(lire_csv(args.fichier))
+    donnees = lire_csv(args.fichier)
+    donnees_valides = {}
+    for nom, notes in donnees.items():
+        if not notes:
+            print(
+                f"Avertissement : {nom} n'a aucune note, étudiant ignoré.",
+                file=sys.stderr,
+            )
+            continue
+        donnees_valides[nom] = notes
+    lignes = classer(donnees_valides)
     if args.tri == "nom":
         lignes = sorted(lignes, key=lambda ligne: ligne[1])
     afficher(lignes)
+    moyennes = [moy for _, _, moy in lignes]
+    if moyennes:
+        print(
+            f"Promotion : moyenne {moyenne_promotion(moyennes):.2f}, "
+            f"réussite {taux_reussite(moyennes):.0f} %"
+        )
     if args.export:
         exporter_csv(lignes, args.export)
         print(f"Classement exporté dans {args.export}")
