@@ -1,5 +1,6 @@
 """Ligne de commande : python -m gestion_notes donnees/exemple.csv"""
 import argparse
+import sys
 
 from .classement import classer
 from .export import exporter_csv, exporter_json
@@ -23,7 +24,17 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
-    lignes = classer(lire_csv(args.fichier))
+    donnees = lire_csv(args.fichier)
+    donnees_valides = {}
+    for nom, notes in donnees.items():
+        if not notes:
+            print(
+                f"Avertissement : {nom} n'a aucune note, étudiant ignoré.",
+                file=sys.stderr,
+            )
+            continue
+        donnees_valides[nom] = notes
+    lignes = classer(donnees_valides)
     if args.tri == "nom":
         lignes = sorted(lignes, key=lambda ligne: ligne[1])
     afficher(lignes)
