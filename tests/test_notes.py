@@ -1,3 +1,5 @@
+import pytest
+
 from gestion_notes.notes import (
     admis,
     mention,
@@ -22,6 +24,15 @@ def test_mentions():
 def test_admis():
     assert admis(10)
     assert not admis(9.99)
+
+
+def test_moyenne_ponderee():
+    assert moyenne([10, 20], [1, 3]) == 17.5
+
+
+def test_coefficients_et_notes_de_longueurs_differentes():
+    with pytest.raises(ValueError, match="autant de coefficients"):
+        moyenne([10, 12], [1])
 
 
 def test_taux_reussite():
