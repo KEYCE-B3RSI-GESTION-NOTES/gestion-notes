@@ -16,3 +16,10 @@ def test_mentions():
 def test_admis():
     assert admis(10)
     assert not admis(9.99)
+
+def test_taux_reussite():
+    # 3 étudiants sur 4 ont 10 ou plus -> 75 %
+    assert taux_reussite([8, 10, 12, 15]) == 75
+
+def test_moyenne_promotion():
+    assert moyenne_promotion([10, 12, 14]) == 12
