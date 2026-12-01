@@ -57,13 +57,26 @@ jobs:
                 {role: "system", content: $system},
                 {role: "user", content: ("Titre de la PR : " + $titre + "\n\nDiff :\n" + $diff)}
               ]}' > "$RUNNER_TEMP/requete.json"
-          curl -sS --fail-with-body \
+
+          if ! curl --silent --show-error --fail-with-body --retry 3 --retry-all-errors --retry-delay 2 \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GITHUB_TOKEN" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             -H "Content-Type: application/json" \
             https://models.github.ai/inference/chat/completions \
-            -d @"$RUNNER_TEMP/requete.json" -o "$RUNNER_TEMP/reponse.json"
+            -d @"$RUNNER_TEMP/requete.json" -o "$RUNNER_TEMP/reponse.json"; then
+            echo "GitHub Models a refusé ou n'a pas pu traiter la requête:" >&2
+            cat "$RUNNER_TEMP/reponse.json" >&2 2>/dev/null || true
+            exit 1
+          fi
+
+          if ! jq -e '.choices[0].message.content | select(type == "string")' \
+            "$RUNNER_TEMP/reponse.json" >/dev/null; then
+            echo "Réponse inattendue de GitHub Models:" >&2
+            cat "$RUNNER_TEMP/reponse.json" >&2
+            exit 1
+          fi
+
           jq -r '.choices[0].message.content' "$RUNNER_TEMP/reponse.json" > "$RUNNER_TEMP/avis.md"
 
       - name: Publier l'avis en commentaire
