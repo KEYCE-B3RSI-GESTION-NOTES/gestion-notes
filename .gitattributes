@@ -1,0 +1,6 @@
+# Fins de ligne : Git convertit les fichiers texte selon le système,
+# sauf les scripts qui doivent toujours rester en fins de ligne Unix (LF),
+# sinon les hooks ne s'exécutent pas sous Windows.
+* text=auto
+.githooks/* text eol=lf
+*.sh text eol=lf

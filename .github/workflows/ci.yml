@@ -44,7 +44,9 @@ jobs:
         run: |
           set -eu
           erreurs=0
-          for commit in $(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA"); do
+          # On ne contrôle que les commits qui ne sont pas encore dans develop : ceux de develop
+          # ont déjà été contrôlés lors de leur propre pull request (utile pour release/* vers main).
+          for commit in $(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA" --not origin/develop); do
             git log -1 --format=%B "$commit" > "$RUNNER_TEMP/message.txt"
             if ! bash .githooks/commit-msg "$RUNNER_TEMP/message.txt"; then
               echo "::error::Message invalide pour le commit $commit"

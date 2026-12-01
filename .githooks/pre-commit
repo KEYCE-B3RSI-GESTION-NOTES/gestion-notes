@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Hook pre-commit : refuse un fichier .env, une clé privée et tout fichier de plus de 5 Mo.
+# Activation (une fois par clone) : git config core.hooksPath .githooks
+set -eu
+
+limite=$((5 * 1024 * 1024))
+erreurs=0
+
+refuser() {
+  echo "Commit refusé : $1" >&2
+  erreurs=1
+}
+
+while IFS= read -r -d '' fichier; do
+  nom="$(basename "$fichier")"
+
+  case "$nom" in
+    .env.example | .env.sample | .env.template) ;;
+    .env | .env.*) refuser "$fichier est un fichier .env (il peut contenir des secrets)" ;;
+  esac
+
+  case "$nom" in
+    id_rsa | id_dsa | id_ecdsa | id_ed25519 | *.pem | *.key | *.p12 | *.pfx)
+      refuser "$fichier ressemble à une clé privée ou à un certificat" ;;
+  esac
+
+  taille="$(git cat-file -s ":$fichier")"
+  if [ "$taille" -gt "$limite" ]; then
+    refuser "$fichier pèse $((taille / 1024 / 1024)) Mo (maximum 5 Mo)"
+  elif git show ":$fichier" | grep -aqE -- '-----BEGIN [A-Z ]*PRIVATE KEY-----'; then
+    refuser "$fichier contient une clé privée"
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+exit "$erreurs"
