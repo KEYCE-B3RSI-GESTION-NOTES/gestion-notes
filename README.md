@@ -6,10 +6,36 @@ C'est le dépôt de départ du TP final du cours « Versionning avec Git et GitH
 
 ## Installation
 
+Prérequis : Python 3.10 ou plus récent et Git.
+
+```bash
+git clone https://github.com/KEYCE-B3RSI-GESTION-NOTES/gestion-notes.git
+cd gestion-notes
+```
+
+Créez ensuite un environnement virtuel et installez le projet, selon votre système.
+
+**Windows (Git Bash)**
+
 ```bash
 python -m venv .venv
-# Windows (Git Bash) : source .venv/Scripts/activate
-# Linux / macOS      : source .venv/bin/activate
+source .venv/Scripts/activate
+pip install -e ".[dev]"
+```
+
+**Windows (PowerShell)**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+```
+
+**Linux et macOS**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
@@ -17,8 +43,34 @@ pip install -e ".[dev]"
 
 ```bash
 python -m gestion_notes donnees/exemple.csv
-python -m gestion_notes donnees/exemple.csv --export classement.csv
+python -m gestion_notes donnees/exemple.csv --tri nom
+python -m gestion_notes donnees/exemple.csv --export classement.csv --json classement.json
 ```
+
+| Option | Rôle |
+|---|---|
+| `--tri nom` ou `--tri moyenne` | ordre d'affichage (par moyenne par défaut) |
+| `--export FICHIER` | exporte le classement en CSV |
+| `--json FICHIER` | exporte le classement en JSON |
+
+Exemple de sortie :
+
+```text
+  1  Carine        17.00  Très bien  Admis
+  2  Emmanuel      15.00  Bien       Admis
+  3  Abena         13.00  Assez bien Admis
+  4  Bella         13.00  Assez bien Admis
+  5  Fanta         11.00  Passable   Admis
+  6  Daouda         9.33  Ajourné    Ajourné
+Promotion : moyenne 13.05 | médiane 13.00 | écart 7.67 | réussite 83.3 %
+```
+
+Un étudiant sans aucune note est ignoré avec un avertissement.
+
+## Site du projet
+
+Les dernières versions et la liste des changements sont sur le site du projet :
+https://keyce-b3rsi-gestion-notes.github.io/gestion-notes/
 
 ## Tests
 

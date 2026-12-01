@@ -1,9 +1,16 @@
 """Calcul des moyennes et des mentions."""
 
 
-def moyenne(notes):
-    """Moyenne arithmétique d'une liste de notes sur 20."""
-    return round(sum(notes) / len(notes), 2)
+def moyenne(notes, coefficients=None):
+    """Moyenne d'une liste de notes sur 20, pondérée si des coefficients sont fournis."""
+    if not notes:
+        raise ValueError("la liste de notes est vide")
+    if coefficients is None:
+        return round(sum(notes) / len(notes), 2)
+    if len(coefficients) != len(notes):
+        raise ValueError("il faut autant de coefficients que de notes")
+    total = sum(note * coef for note, coef in zip(notes, coefficients, strict=True))
+    return round(total / sum(coefficients), 2)
 
 
 def mention(m):
@@ -16,9 +23,22 @@ def mention(m):
         return "Assez bien"
     if m < 16:
         return "Bien"
-    return "Très bien"
+    if m < 18:
+        return "Très bien"
+    return "Excellent"
 
 
 def admis(m):
     """Un étudiant est admis à partir de 10 de moyenne."""
     return m >= 10
+
+
+def moyenne_promotion(moyennes):
+    """Moyenne de toutes les moyennes de la promotion."""
+    return sum(moyennes) / len(moyennes)
+
+
+def taux_reussite(moyennes):
+    """Pourcentage d'étudiants admis (moyenne de 10 ou plus)."""
+    nb_admis = sum(1 for m in moyennes if m >= 10)
+    return nb_admis / len(moyennes) * 100
