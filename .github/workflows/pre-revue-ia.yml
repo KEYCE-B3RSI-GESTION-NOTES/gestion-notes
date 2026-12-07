@@ -43,7 +43,7 @@ jobs:
 
       - name: Demander un avis au modèle
         id: ai
-        uses: actions/ai-inference@v1
+        uses: actions/ai-inference@v3
         with:
           model: openai/gpt-4.1
           prompt: |
